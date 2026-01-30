@@ -35,3 +35,29 @@ function closeModalOverlay() {
 }
 
 // colect and handle form data
+let researchItem = []
+
+
+form.addEventListener("submit", handleFormData)
+function handleFormData(event) {
+    event.preventDefault()
+
+    let itemName = nameOfItem.value
+    let itemLink = linkToItem.value
+    let itemDescription = descriptionOfItem.value
+
+    const researchItem = {
+        itemNAME: itemName,
+        itemLINK: itemLink,
+        itemDESCRIPTION: itemDescription
+    }
+
+    researchItems.push(researchItem)
+    localStorage.setItem("itemsOfResearch", JSON.stringify(researchItems))
+    form.reset()
+
+
+
+}
+
+
