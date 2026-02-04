@@ -1,7 +1,7 @@
 const addItemButton = document.getElementById
     ("add-button")
 const modalOverlay = document.getElementById(
-    'modal-overlay'
+    "modal-overlay"
 )
 const nameOfItem = document.getElementById(
     "name-of-item"
@@ -12,6 +12,9 @@ const closeIcon = document.getElementById(
 const form = document.getElementById("form")
 const linkToItem = document.getElementById("link-to-item")
 const descriptionOfItem = document.getElementById("description-of-item")
+const itemsSection = document.getElementById(
+    "items-section"
+)
 
 //reveal and hide modal overlay
 addItemButton.addEventListener(
@@ -34,8 +37,8 @@ function closeModalOverlay() {
     }
 }
 
-// colect and handle form data
-let researchItem = []
+// colect, handle form data and save to local storage
+let researchItems = []
 
 
 form.addEventListener("submit", handleFormData)
@@ -55,9 +58,56 @@ function handleFormData(event) {
     researchItems.push(researchItem)
     localStorage.setItem("itemsOfResearch", JSON.stringify(researchItems))
     form.reset()
-
-
-
 }
 
+// Fetch data from LS
+function fetchItems() {
+    if (localStorage.getItem("itemsOfResearch")) {
+        researchItems = JSON.parse(localStorage.getItem("itemsOfResearch"))
+    }
+
+    printItemsOnUI()
+
+}
+fetchItems()
+
+// print data from LS on the UI
+function printItemsOnUI() {
+    researchItems.forEach(function (item) {
+        let itemNameTOPRINT = item.itemNAME
+        let itemLinkTOPRINT = item.itemLINK
+        let itemDescrTOPRINT = item.itemDESCRIPTION
+
+        //    HTML Section
+        let researchItemDiv = document.createElement("div")
+        researchItemDiv.classList.add("research-item")
+
+        let titleAndDeleteContainerDiv = document.createElement("div")
+        titleAndDeleteContainerDiv.classList.add("title-and-delete-container")
+
+        let itemTitle = document.createElement("a")
+        itemTitle.setAttribute("href", `${itemLinkTOPRINT}`)
+        itemTitle.setAttribute("target", "_blank")
+        itemTitle.textContent = itemNameTOPRINT
+
+        let deleteIcon = document.createElement("i")
+        deleteIcon.classList.add("fa-solid", "fa-trash")
+
+        let descriptionOfItemDiv = document.createElement("div")
+        descriptionOfItemDiv.classList.add("description-of-item")
+
+        let descriptionText = document.createElement("p")
+        descriptionText.textContent = itemDescrTOPRINT
+
+        descriptionOfItemDiv.append(descriptionText)
+
+        titleAndDeleteContainerDiv.append(itemTitle, deleteIcon)
+
+        researchItemDiv.append(titleAndDeleteContainerDiv, descriptionOfItemDiv)
+        itemsSection.append(researchItemDiv)
+
+
+
+    })
+}
 
